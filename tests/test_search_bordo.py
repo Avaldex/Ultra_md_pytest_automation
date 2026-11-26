@@ -1,7 +1,8 @@
 ﻿from playwright.sync_api import Page, expect
 
 
-def test_search_iphone_18_pro_and_select_bordo(page: Page):
+def test_search_iphone_18_pro_and_select_bordo(consent_page: Page):
+    page = consent_page
     page.goto("https://ultra.md/", wait_until="load", timeout=60_000)
 
     # Wait until Alpine has initialized the search form's event handlers.
@@ -10,9 +11,7 @@ def test_search_iphone_18_pro_and_select_bordo(page: Page):
         timeout=20_000,
     )
 
-    cookie_button = page.get_by_role("button", name="Accept\u0103 doar necesare", exact=True)
-    cookie_button.click(timeout=20_000)
-    expect(cookie_button).to_be_hidden(timeout=20_000)
+   
 
     search_input = page.get_by_role("search").get_by_role("textbox")
     search_input.press_sequentially("iphone 18 pro", delay=100)

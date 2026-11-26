@@ -3,18 +3,14 @@
 from playwright.sync_api import Page, expect
 
 
-def test_tv_diagonal_from_50_to_65_inches(page: Page):
+def test_tv_diagonal_from_50_to_65_inches(consent_page: Page):
+    page = consent_page
     page.goto("https://ultra.md/", wait_until="load", timeout=60_000)
     page.wait_for_function(
         "Boolean(document.querySelector('form[role=search]')?._x_dataStack)"
     )
 
-    cookie_button = page.get_by_role(
-        "button", name="Accept\u0103 doar necesare", exact=True
-    )
-    cookie_button.click(timeout=20_000)
-    expect(cookie_button).to_be_hidden(timeout=20_000)
-
+   
     page.get_by_role("button", name=re.compile(r"Deschide.*catalog")).click()
     catalog_menu = page.locator(".catalog-menu-dialog")
     expect(catalog_menu).to_be_visible()
