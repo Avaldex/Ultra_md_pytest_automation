@@ -1,40 +1,47 @@
-﻿from playwright.sync_api import Page, expect
+﻿
+from playwright.sync_api import Page, expect
+from pages.home_page import HomePage
+from pages.product_page import ProductPage
 
 
 def test_search_iphone_18_pro_and_select_bordo(consent_page: Page):
     page = consent_page
-    page.goto("https://ultra.md/", wait_until="load", timeout=60_000)
+    home = HomePage(page)
 
-    # Wait until Alpine has initialized the search form's event handlers.
+    home.open("ro", wait_until="load")
+
+    # Wait for Alpine search initialization.
     page.wait_for_function(
         "Boolean(document.querySelector('form[role=search]')?._x_dataStack)",
         timeout=20_000,
     )
 
-   
+    home.search.type_text("iphone 18 pro")
+    expect(home.search.input).to_have_value("iphone 18 pro")
 
-    search_input = page.get_by_role("search").get_by_role("textbox")
-    search_input.press_sequentially("iphone 18 pro", delay=100)
-    expect(search_input).to_have_value("iphone 18 pro")
+    expect(home.search.results).to_be_visible(timeout=20_000)
 
-    # Scope selection to search suggestions and choose the first Bordo model.
-    search_results = page.locator(".search-modal__items")
-    expect(search_results).to_be_visible(timeout=20_000)
+    bordo_product = home.search.find_product(
+        "Smartphone Apple iPhone 18 Pro Bordo"
+    )
 
-    bordo_product = search_results.get_by_role("link").filter(
-        has_text="Smartphone Apple iPhone 18 Pro Bordo"
-    ).first
     expect(bordo_product).to_be_visible(timeout=20_000)
 
     product_url = bordo_product.get_attribute("href")
     assert product_url, "The Bordo search result must have a product URL"
+
     bordo_product.click()
 
+    product = ProductPage(page)
+
     expect(page).to_have_url(product_url, timeout=30_000)
-    expect(page.get_by_role("heading", level=1)).to_contain_text(
-        "Smartphone Apple iPhone 18 Pro Bordo", timeout=20_000
+
+    expect(product.title).to_contain_text(
+        "Smartphone Apple iPhone 18 Pro Bordo",
+        timeout=20_000
     )
 
-
-
-
+    page.screenshot(
+        path="screenshots/iphone_bordo_product.png",
+        full_page=True
+    )

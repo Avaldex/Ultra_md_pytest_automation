@@ -1,24 +1,14 @@
 ﻿
 from playwright.sync_api import Page, expect
+from pages.home_page import HomePage
 
 
 def test_search_input_can_be_cleared(consent_page: Page):
-    page = consent_page
+    home = HomePage(consent_page)
+    home.open("ru")
 
-    page.goto(
-        "https://ultra.md/ru",
-        wait_until="domcontentloaded"
-    )
+    home.search.fill("iPhone")
+    expect(home.search.input).to_have_value("iPhone")
 
-    search_form = page.get_by_role("search")
-
-    search_input = search_form.get_by_placeholder(
-        "Искать товары...",
-        exact=True
-    )
-
-    search_input.fill("iPhone")
-    expect(search_input).to_have_value("iPhone")
-
-    search_form.locator("button.js-clear").click()
-    expect(search_input).to_have_value("")
+    home.search.clear()
+    expect(home.search.input).to_have_value("")
