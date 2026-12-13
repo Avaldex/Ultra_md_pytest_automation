@@ -33,6 +33,9 @@ class ProductPage:
         )
 
         self.currency = self.current_price.locator("span")
+        self.add_button = page.locator("#purchase-card").get_by_role(
+            "button", name="În coș", exact=True
+        )
 
         self.product_grid = page.locator(
             ".product-grid[data-code][data-price]"
@@ -40,6 +43,16 @@ class ProductPage:
 
     def open(self, url: str) -> None:
         open_page(self.page, url)
+
+    def add_to_cart(self) -> None:
+        with self.page.expect_response(
+            lambda r: r.url == "https://ultra.md/cart/add-product"
+            and r.request.method == "POST"
+        ) as added:
+            self.add_button.click()
+        response = added.value
+        assert response.ok, f"Add to cart failed: HTTP {response.status}"
+        response.finished()
 
     def color_option(self, color_name: str) -> Locator:
         return self.color_options.and_(

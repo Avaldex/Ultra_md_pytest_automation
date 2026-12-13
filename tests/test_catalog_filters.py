@@ -33,6 +33,7 @@ def apply_diagonals(catalog: CatalogPage, *sizes: int) -> None:
     expect(titles).to_have_text([pattern] * titles.count())
 
 
+@pytest.mark.smoke
 def test_catalog_single_diagonal_filter(tv_catalog: CatalogPage):
     apply_diagonals(tv_catalog, 55)
 

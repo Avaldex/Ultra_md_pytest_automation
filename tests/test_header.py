@@ -31,6 +31,7 @@ def test_header_navigation(header: Header, label: str, path: str, content: str):
     expect(header.page.get_by_role("main")).to_contain_text(content)
 
 
+@pytest.mark.smoke
 def test_header_login_opens_sign_in_form(header: Header):
     header.login.click()
     for field in ("Email", "Parolă"):

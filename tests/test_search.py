@@ -29,6 +29,7 @@ def test_search_is_case_insensitive(search: SearchComponent, query: str):
     expect(product).to_be_visible(timeout=20_000)
 
 
+@pytest.mark.smoke
 def test_search_results_update_after_query_change(search: SearchComponent):
     search.type_text("iphone 18 pro")
     previous_product = search.find_product("iPhone")

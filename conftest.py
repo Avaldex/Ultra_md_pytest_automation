@@ -16,8 +16,21 @@ def pytest_configure(config: pytest.Config) -> None:
         config.option.output = str(config.rootpath / "test-results" / run_id)
 
 
+def pytest_collection_modifyitems(items):
+    for item in items:
+        item.add_marker(pytest.mark.regression)
+
+
 def pytest_report_header(config: pytest.Config) -> str:
     return f"Playwright artifacts: {config.option.output}"
+
+
+def pytest_terminal_summary(terminalreporter, config: pytest.Config):
+    from pathlib import Path
+
+    report = Path(config.option.output) / "footer" / "index.html"
+    if report.is_file():
+        terminalreporter.write_line(f"Footer review: {report.resolve()}")
 
 
 @pytest.fixture
