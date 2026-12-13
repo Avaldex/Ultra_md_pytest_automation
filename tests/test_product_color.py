@@ -6,11 +6,9 @@ def test_product_color_switching(consent_page: Page):
     page = consent_page
     product = ProductPage(page)
 
-    page.goto(
+    product.open(
         "https://ultra.md/telefoane/smartphone/"
-        "apple-iphone-18-pro-12-gb-2048-gb-5g-bordo",
-        wait_until="domcontentloaded",
-        timeout=60_000
+        "apple-iphone-18-pro-12-gb-2048-gb-5g-bordo"
     )
 
     expect(product.color_options).to_have_count(4)

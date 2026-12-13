@@ -1,6 +1,7 @@
 
 from playwright.sync_api import Page
 from components.search_component import SearchComponent
+from pages.navigation import WaitUntil, open_page
 
 
 class HomePage:
@@ -12,15 +13,11 @@ class HomePage:
     def open(
         self,
         language: str = "ro",
-        wait_until: str = "domcontentloaded"
+        wait_until: WaitUntil = "domcontentloaded"
     ):
         urls = {
             "ro": "https://ultra.md/",
             "ru": "https://ultra.md/ru"
         }
 
-        self.page.goto(
-            urls[language],
-            wait_until=wait_until,
-            timeout=60_000
-        )
+        open_page(self.page, urls[language], wait_until)

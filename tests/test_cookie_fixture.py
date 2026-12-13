@@ -1,10 +1,10 @@
 
 import json
-from playwright.sync_api import Page
+from playwright.sync_api import BrowserContext
 
 
-def test_consent_page_has_required_cookies(consent_page: Page):
-    cookies = consent_page.context.cookies("https://ultra.md/")
+def test_consent_context_has_required_cookies(consent_context: BrowserContext):
+    cookies = consent_context.cookies("https://ultra.md/")
 
     consent = next(
         (cookie for cookie in cookies
@@ -22,8 +22,8 @@ def test_consent_page_has_required_cookies(consent_page: Page):
     }
 
 
-def test_clean_page_has_no_consent(page: Page):
-    cookies = page.context.cookies("https://ultra.md/")
+def test_clean_context_has_no_consent(context: BrowserContext):
+    cookies = context.cookies("https://ultra.md/")
 
     assert not any(
         cookie["name"] == "cookie_consent"

@@ -1,0 +1,44 @@
+# NET-001 — Wi-Fi amplifier and adapter shortcuts are reversed
+
+**Status** Open · **Severity** Medium · **Type** Catalog navigation
+
+Reproduced on 2026-12-13 in Chromium on Windows, Romanian desktop storefront.
+
+## Steps to reproduce
+
+1. Open [Ultra](https://ultra.md/) in Romanian and open **Catalogul de produse**.
+2. Hover over **Computere și Laptopuri**.
+3. Under **Internet și rețea**, click **Amplificatoare Wi-Fi**.
+4. Compare the address and page heading with the selected shortcut.
+5. Repeat from the home page with **Adaptoare Wi-Fi**.
+
+## Expected and observed results
+
+Each shortcut should open the category named by its label. Both destinations
+return successful HTTP responses, but each link points to the opposite category.
+
+| Shortcut | Expected destination | Actual destination and heading |
+| --- | --- | --- |
+| Amplificatoare Wi-Fi | [Amplifiers](https://ultra.md/internet-si-retea/amplificatoare-wi-fi) | [Adaptoare Wi-Fi](https://ultra.md/internet-si-retea/adaptoare-wi-fi) |
+| Adaptoare Wi-Fi | [Adapters](https://ultra.md/internet-si-retea/adaptoare-wi-fi) | [Amplificatoare Wi-Fi](https://ultra.md/internet-si-retea/amplificatoare-wi-fi) |
+
+Shoppers following either shortcut see the wrong product category.
+The direct category links above provide a workaround. The office equipment
+menu has a separate [localization defect](../LOC-001/README.md).
+
+## Evidence
+
+![Adapters page after clicking Amplificatoare Wi-Fi](from-amplifiers.png)
+
+![Amplifiers page after clicking Adaptoare Wi-Fi](from-adapters.png)
+
+## Automated reproduction
+
+Run the [two cases](../../../tests/test_wifi_shortcuts.py) from the project root.
+
+```powershell
+python -m pytest tests/test_wifi_shortcuts.py -v --headed --slowmo 500 --runxfail --tb=short
+```
+
+Normal runs mark only the confirmed swap as XFAIL. Each case checks the link
+target, final URL and heading. An unexpected pass fails the suite for review.

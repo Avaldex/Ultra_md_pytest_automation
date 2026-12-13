@@ -1,18 +1,59 @@
 
+import json
+from datetime import datetime
+
 import pytest
-from playwright.sync_api import Page
+from playwright.sync_api import BrowserContext, Page
+
+from components.search_component import SearchComponent
+from pages.home_page import HomePage
+
+
+def pytest_configure(config: pytest.Config) -> None:
+    # pytest-playwright clears its output directory at session start.
+    if config.option.output == "test-results":
+        run_id = datetime.now().strftime("%Y%m%d-%H%M%S-%f")
+        config.option.output = str(config.rootpath / "test-results" / run_id)
+
+
+def pytest_report_header(config: pytest.Config) -> str:
+    return f"Playwright artifacts: {config.option.output}"
 
 
 @pytest.fixture
-def consent_page(page: Page) -> Page:
-    page.context.add_cookies([
+def functional_cookies() -> bool:
+    return False
+
+
+@pytest.fixture
+def consent_context(context: BrowserContext, functional_cookies: bool) -> BrowserContext:
+    preferences = {
+        "required": 1,
+        "functional": int(functional_cookies),
+        "analytics": 0,
+        "marketing": 0,
+    }
+    context.add_cookies([
         {
             "name": "cookie_consent",
-            "value": '{"required":1,"functional":0,"analytics":0,"marketing":0}',
+            "value": json.dumps(preferences, separators=(",", ":")),
             "url": "https://ultra.md/",
             "secure": True,
             "sameSite": "Lax"
         }
     ])
 
+    return context
+
+
+@pytest.fixture
+def consent_page(consent_context: BrowserContext, page: Page) -> Page:
     return page
+
+
+@pytest.fixture
+def search(consent_page: Page) -> SearchComponent:
+    home = HomePage(consent_page)
+    home.open("ro", wait_until="load")
+    home.search.wait_until_ready()
+    return home.search

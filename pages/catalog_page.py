@@ -1,8 +1,10 @@
 
 from playwright.sync_api import Page, Locator
+from pages.navigation import open_page
 
 
 class CatalogPage:
+    TV_URL = "https://ultra.md/televizoare-si-accesorii/televizoare"
 
     def __init__(self, page: Page):
         self.page = page
@@ -25,6 +27,8 @@ class CatalogPage:
             "button", name="Aplic\u0103", exact=True
         )
 
+        self.reset_button = page.get_by_role("button", name="Resetează", exact=True)
+
         self.product_titles = page.locator(
             ".product-cards .product-card__title"
         )
@@ -32,6 +36,19 @@ class CatalogPage:
         self.checked_diagonals = self.diagonal_filter.locator(
             'input[type="checkbox"]:checked'
         )
+
+    def open_televisions(self):
+        open_page(self.page, self.TV_URL, wait_until="load")
+
+    def select_diagonal(self, size: int):
+        with self.page.expect_response("**/counters?*") as counters:
+            self.diagonal_label(size).click()
+        response = counters.value
+        response.finished()
+        assert response.ok, f"Filter counters for {size} inches: HTTP {response.status}"
+
+    def reset_filters(self):
+        self.reset_button.click()
 
     def diagonal_checkbox(self, size: int) -> Locator:
         return self.diagonal_filter.locator(

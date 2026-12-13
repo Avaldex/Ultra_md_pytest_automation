@@ -1,4 +1,5 @@
 from playwright.sync_api import Page, Locator
+from pages.navigation import open_page
 
 
 class ProductPage:
@@ -36,6 +37,9 @@ class ProductPage:
         self.product_grid = page.locator(
             ".product-grid[data-code][data-price]"
         )
+
+    def open(self, url: str) -> None:
+        open_page(self.page, url)
 
     def color_option(self, color_name: str) -> Locator:
         return self.color_options.and_(
