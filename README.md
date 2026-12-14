@@ -12,7 +12,9 @@ This independent QA engineering portfolio tests [Ultra.md](https://ultra.md/), a
 
 **59 collected cases** · **5 smoke cases** · **3 documented defects** · **9 strict expected failures**
 
-[Coverage matrix](#test-coverage-matrix) · [Defect reports](#defect-reports) · [Architecture](#architecture) · [Run locally](#run-locally) · [Reporting and CI](#reporting-and-ci)
+[Coverage matrix](#test-coverage-matrix) · [Defect reports](#defect-reports) · [Project management](#qa-engineering-project-management) · [Architecture](#architecture) · [Run locally](#run-locally) · [Reporting and CI](#reporting-and-ci) · [Release notes draft](docs/portfolio-v1.0.0-draft.md)
+
+**Quick review.** Follow [TV-001](docs/defects/TV-001/README.md) from the menu screenshot to the [parameterized regression test](tests/test_tv_diagonal_tags.py). In the observed 55–64 inch category, 52 of 60 TVs on the first page fell outside the selected range.
 
 ## Engineering highlights
 
@@ -25,7 +27,7 @@ This independent QA engineering portfolio tests [Ultra.md](https://ultra.md/), a
 
 ## Defect reports
 
-Each report includes reproduction steps, expected and actual behavior, screenshots and an executable check. These are local findings from the observed storefront.
+Each report includes reproduction steps, expected and actual behavior, screenshots and an executable check. I track these observations in [three portfolio issues](https://github.com/Avaldex/Ultra_md_pytest_automation/issues?q=is%3Aissue%20label%3Abug). Their status reflects my own testing and does not imply acknowledgment by the storefront owner.
 
 | ID | Finding | Evidence | Cases |
 | --- | --- | --- | ---: |
@@ -45,6 +47,23 @@ The menu offered five different ranges, yet the links shared one destination. Cl
 The [regression check](tests/test_tv_diagonal_tags.py) reads the diagonal from each loaded product title. It can still detect a mismatch if the site changes its URL format or inventory. A title it cannot parse fails separately.
 
 </details>
+
+## QA Engineering Project Management
+
+I reconstructed the six-sprint roadmap from Git history, test results, exploratory notes and the original 20 Sprint 2 backlog IDs. The sprint assignments describe the development sequence. Card creation dates reflect the later import.
+
+The [GitHub Project](https://github.com/users/Avaldex/projects/1) is currently private. The views below require access. The [coverage matrix](#test-coverage-matrix) and [defect reports](#defect-reports) are public.
+
+| View | What to review |
+| --- | --- |
+| [Master Backlog](https://github.com/users/Avaldex/projects/1/views/1) | Trace original scenario IDs to acceptance criteria and evidence. |
+| [Development Board](https://github.com/users/Avaldex/projects/1/views/2) | Compare completed work with outstanding tasks. |
+| [Sprint Roadmap](https://github.com/users/Avaldex/projects/1/views/3) | Follow development from environment setup through CI and documentation. |
+| [Defect Tracking](https://github.com/users/Avaldex/projects/1/views/4) | Review open findings and their automated reproductions. |
+| [Technical Debt](https://github.com/users/Avaldex/projects/1/views/5) | Review stability, test data and browser coverage risks. |
+| [Portfolio Overview](https://github.com/users/Avaldex/projects/1/views/6) | Start here for a summary of the portfolio. |
+
+**How to read the board.** Done applies to the scope of each task. For example, the five TV shortcut checks are complete while [TV-001](https://github.com/Avaldex/Ultra_md_pytest_automation/issues/1) remains open. I investigated discount styling manually. Automated checks for discount amounts and rounding remain in the backlog.
 
 ## QA engineering lifecycle
 
@@ -170,6 +189,7 @@ Ultra_md_pytest_automation/
 │   │   ├── LOC-001/
 │   │   ├── NET-001/
 │   │   └── TV-001/
+│   ├── portfolio-v1.0.0-draft.md
 │   └── test-suites.md
 ├── .gitignore
 ├── AGENTS.md
@@ -207,9 +227,16 @@ The suite uses CSS state classes such as `.checked` and `.active`, HTML attribut
 
 The [search component](components/search_component.py) deliberately uses `.first` for a matching result. This establishes that a match exists but does not establish uniqueness. The product discovery test also verifies the destination heading.
 
-## AI-augmented QA engineering
+## Human and AI Contribution
 
-I used ChatGPT to brainstorm risks, refine test scenarios and discuss architecture. OpenAI Codex helped inspect the repository and DOM, draft Python code, review changes, analyze traces, refactor shared logic and prepare documentation. This shortened the feedback loop between an observation and a reproducible test.
+The project follows a human-led, AI-augmented QA engineering approach. The QA Engineer owns the testing strategy, test design, business logic interpretation, engineering decisions and final validation. AI tools assist with analysis, implementation, debugging and documentation, while generated solutions are subject to human review and verification.
+
+| Participant | Contribution |
+| --- | --- |
+| QA Engineer (Project Owner) | Exploratory testing, risk analysis, test design, business logic analysis, DOM investigation, locator engineering, expected results definition, architectural decisions, defect investigation, code review and test validation |
+| ChatGPT | Assistance with risk analysis, test design refinement, architecture discussions, technical analysis and troubleshooting |
+| OpenAI Codex | AI-assisted implementation, debugging, refactoring, documentation and GitHub Project management |
+| Pytest + Playwright | Automated test execution and assertions |
 
 I reviewed proposed changes, checked behavior in a visible browser and compared screenshots with test output. One example was Google Maps. A trace showed the expected Ultra location with a localized tab title. The revised check verifies the Google Maps destination and the store name across languages. Another example was TalkMe, where a screenshot revealed a separate question form when live chat was unavailable.
 
@@ -287,6 +314,8 @@ python -m playwright show-trace $trace
 
 **Validation snapshot.** The 59 cases were exercised across multiple local runs, with 50 passes and 9 expected failures in aggregate. This is not a single uninterrupted regression result. Inventory, third-party widgets and access restrictions can change subsequent outcomes.
 
-The [GitHub Actions workflow](.github/workflows/qa.yml) checks collection and runs the two cookie tests on pull requests and pushes to `main` or `feature/**`. Manual dispatch offers offline, smoke and regression profiles. The workflow is configured to retain JUnit XML, Allure results, HTML and browser evidence for seven days. The [first GitHub-hosted offline run](https://github.com/Avaldex/Ultra_md_pytest_automation/actions/runs/49262880608) passed and generated the Allure report.
+The [GitHub Actions workflow](.github/workflows/qa.yml) checks collection and runs the two cookie tests on pull requests and pushes to `main` or `feature/**`. It retains JUnit XML, Allure results, HTML and available browser evidence for seven days.
+
+Both verified hosted runs ([6074815](https://github.com/Avaldex/Ultra_md_pytest_automation/actions/runs/49262880608) and [2e889df](https://github.com/Avaldex/Ultra_md_pytest_automation/actions/runs/49269855639)) collected 59 regression cases and selected five smoke cases during collection. Each executed only the two offline tests, with two passes and one warning. Live smoke and regression are manual options requiring authorization. Neither has a verified hosted run. The workflow has no deployment step.
 
 See the [suite and reporting guide](docs/test-suites.md) for CI usage and artifact handling. Review traces for cookies, request data and private content before sharing them.

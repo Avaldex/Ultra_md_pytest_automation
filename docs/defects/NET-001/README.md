@@ -4,6 +4,8 @@
 
 Reproduced on 2026-12-13 in Chromium on Windows with the desktop interface set to Romanian.
 
+[Portfolio issue #2](https://github.com/Avaldex/Ultra_md_pytest_automation/issues/2) tracks both directions of the shortcut swap.
+
 ## Steps to reproduce
 
 1. Open [Ultra](https://ultra.md/) in Romanian and open **Catalogul de produse**.
@@ -27,6 +29,8 @@ The direct category links above provide a workaround. The office equipment
 menu has a separate [localization defect](../LOC-001/README.md).
 
 ## Evidence
+
+The screenshots show the destination headings. They do not capture the initial hover or click. The [regression check](../../../tests/test_wifi_shortcuts.py) reads the shortcut's `href` before clicking and verifies the final URL and heading afterward. A misleading hover target alone would not reproduce the documented swap.
 
 ![Adapters page after clicking Amplificatoare Wi-Fi](from-amplifiers.png)
 

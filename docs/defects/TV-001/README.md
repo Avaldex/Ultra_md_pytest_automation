@@ -3,7 +3,7 @@
 **Status** Open · **Severity** Medium · **Reproduced** 2026-12-13
 
 Windows, Chromium, desktop catalog menu with the interface set to Romanian.
-This is a local defect report. No external ticket has been filed.
+I track this observation in [portfolio issue #1](https://github.com/Avaldex/Ultra_md_pytest_automation/issues/1). Its status reflects this independent QA project and does not indicate acknowledgment by the storefront owner.
 
 ## Steps to reproduce
 

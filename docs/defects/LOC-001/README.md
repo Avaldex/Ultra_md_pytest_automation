@@ -4,6 +4,8 @@
 
 **Reproduced** 2026-12-13 on Windows with Chromium, desktop layout, Romanian (RO).
 
+[Portfolio issue #3](https://github.com/Avaldex/Ultra_md_pytest_automation/issues/3) tracks this label separately from the reversed shortcuts in [NET-001](../NET-001/README.md).
+
 The office equipment menu mixes Russian and Romanian. Romanian-speaking
 shoppers may have difficulty identifying the adapter category. The link
 opens the correct [Wi-Fi adapters page](https://ultra.md/internet-si-retea/adaptoare-wi-fi).
