@@ -1,0 +1,87 @@
+name: QA automation
+
+on:
+  push:
+    branches: [main, 'feature/**']
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      suite:
+        description: Run live checks only with permission to test ultra.md from GitHub
+        type: choice
+        required: true
+        default: offline
+        options:
+          - offline
+          - smoke
+          - regression
+
+permissions:
+  contents: read
+
+concurrency:
+  group: qa-${{ (inputs.suite == 'smoke' || inputs.suite == 'regression') && 'live' || github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    name: Chromium / ${{ inputs.suite || 'offline' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      SUITE: ${{ inputs.suite || 'offline' }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.15'
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - name: Install dependencies
+        run: |
+          python -m venv .venv
+          echo "$PWD/.venv/bin" >> "$GITHUB_PATH"
+          .venv/bin/python -m pip install -r requirements.txt
+          .venv/bin/python -m pip check
+
+      - name: Validate test collection and suite markers
+        run: |
+          python -m pytest --strict-markers --collect-only -q -m regression
+          python -m pytest --strict-markers --collect-only -q -m smoke
+
+      - name: Install Chromium
+        run: python -m playwright install --with-deps chromium
+
+      - name: Run selected tests
+        id: pytest
+        shell: bash
+        run: |
+          case "$SUITE" in
+            offline) selection=(tests/test_cookie_fixture.py) ;;
+            smoke|regression) selection=(-m "$SUITE") ;;
+            *) exit 2 ;;
+          esac
+          python -m pytest "${selection[@]}" --strict-markers -v -rx -x --tb=short \
+            --browser chromium --alluredir=allure-results --junitxml=reports/junit.xml
+
+      - name: Generate standalone Allure report
+        if: ${{ !cancelled() && hashFiles('allure-results/*-result.json') != '' }}
+        run: |
+          npm install --prefix "$RUNNER_TEMP/cli" --ignore-scripts --no-audit --no-fund allure-commandline@2.46.2
+          "$RUNNER_TEMP/cli/node_modules/.bin/allure" generate allure-results --single-file -o reports/allure
+
+      - name: Upload reports and browser evidence
+        if: ${{ !cancelled() && steps.pytest.outcome != 'skipped' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: qa-${{ env.SUITE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            reports/
+            test-results/
+            allure-results/
+          retention-days: 7
+          if-no-files-found: error

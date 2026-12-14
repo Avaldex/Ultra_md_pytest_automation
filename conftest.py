@@ -1,12 +1,15 @@
 
 import json
 from datetime import datetime
+from pathlib import Path
 
 import pytest
 from playwright.sync_api import BrowserContext, Page
 
 from components.search_component import SearchComponent
 from pages.home_page import HomePage
+
+pytest_plugins = ["allure_reporting"]
 
 
 def pytest_configure(config: pytest.Config) -> None:
@@ -26,8 +29,6 @@ def pytest_report_header(config: pytest.Config) -> str:
 
 
 def pytest_terminal_summary(terminalreporter, config: pytest.Config):
-    from pathlib import Path
-
     report = Path(config.option.output) / "footer" / "index.html"
     if report.is_file():
         terminalreporter.write_line(f"Footer review: {report.resolve()}")
