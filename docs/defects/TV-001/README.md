@@ -2,7 +2,7 @@
 
 **Status** Open · **Severity** Medium · **Reproduced** 2026-12-13
 
-Windows, Chromium, Romanian storefront, desktop catalog menu.
+Windows, Chromium, desktop catalog menu with the interface set to Romanian.
 This is a local defect report. No external ticket has been filed.
 
 ## Steps to reproduce

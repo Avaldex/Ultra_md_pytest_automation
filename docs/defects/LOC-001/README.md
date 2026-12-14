@@ -1,4 +1,4 @@
-# LOC-001 — Russian Wi-Fi adapter label in the Romanian catalog
+# LOC-001 — Russian Wi-Fi adapter label when the catalog language is set to Romanian
 
 **Status** Open · **Severity** Minor · **Type** Localization
 

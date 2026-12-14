@@ -6,7 +6,7 @@
 ![Allure](https://img.shields.io/badge/Allure-Reports-6847BF)
 ![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-workflow-2088FF?logo=githubactions&logoColor=white)
 
-An independent QA engineering portfolio built around the Romanian storefront of [Ultra.md](https://ultra.md/). I have no employment relationship or official affiliation with Ultra.md.
+This independent QA engineering portfolio tests [Ultra.md](https://ultra.md/), an online retailer based in Moldova. Most tests use the Romanian-language interface. I have no employment relationship or official affiliation with Ultra.md.
 
 **Can a shopper trust the product, price and destination shown on screen?** This project follows that question from manual exploration to automated regression checks. It covers finding a product, changing variants, recalculating a guest cart and navigating the storefront. The cart journey ends with an empty cart, before checkout.
 
@@ -31,7 +31,7 @@ Each report includes reproduction steps, expected and actual behavior, screensho
 | --- | --- | --- | ---: |
 | [TV-001](docs/defects/TV-001/README.md) | Five TV size shortcuts opened the unfiltered category. For 55–64 inches, 52 of 60 products fell outside the range. | [Menu](docs/defects/TV-001/menu.png) · [Results](docs/defects/TV-001/results.png) | 5 |
 | [NET-001](docs/defects/NET-001/README.md) | Under *Computere și Laptopuri*, the Wi-Fi adapter and amplifier links pointed to each other's categories. | [From adapters](docs/defects/NET-001/from-adapters.png) · [From amplifiers](docs/defects/NET-001/from-amplifiers.png) | 2 |
-| [LOC-001](docs/defects/LOC-001/README.md) | The Romanian office equipment menu displayed “Wi-Fi адаптеры”. The destination heading was “Adaptoare Wi-Fi”. | [Romanian menu](docs/defects/LOC-001/romanian-menu.png) | 2 |
+| [LOC-001](docs/defects/LOC-001/README.md) | With the interface set to Romanian, the office equipment menu displayed “Wi-Fi адаптеры”. The destination heading was “Adaptoare Wi-Fi”. | [Menu screenshot](docs/defects/LOC-001/romanian-menu.png) | 2 |
 
 <details>
 <summary>See the TV-001 investigation</summary>
@@ -287,6 +287,6 @@ python -m playwright show-trace $trace
 
 **Validation snapshot.** The 59 cases were exercised across multiple local runs, with 50 passes and 9 expected failures in aggregate. This is not a single uninterrupted regression result. Inventory, third-party widgets and access restrictions can change subsequent outcomes.
 
-The [GitHub Actions workflow](.github/workflows/qa.yml) checks collection and runs the two cookie tests on pull requests and pushes to `main` or `feature/**`. Manual dispatch offers offline, smoke and regression profiles. The workflow is configured to retain JUnit XML, Allure results, HTML and browser evidence for seven days. Validation so far covers local workflow linting and offline execution. A GitHub-hosted run remains unverified.
+The [GitHub Actions workflow](.github/workflows/qa.yml) checks collection and runs the two cookie tests on pull requests and pushes to `main` or `feature/**`. Manual dispatch offers offline, smoke and regression profiles. The workflow is configured to retain JUnit XML, Allure results, HTML and browser evidence for seven days. The [first GitHub-hosted offline run](https://github.com/Avaldex/Ultra_md_pytest_automation/actions/runs/49262880608) passed and generated the Allure report.
 
 See the [suite and reporting guide](docs/test-suites.md) for CI usage and artifact handling. Review traces for cookies, request data and private content before sharing them.

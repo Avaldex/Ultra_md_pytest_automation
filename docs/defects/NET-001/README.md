@@ -2,7 +2,7 @@
 
 **Status** Open · **Severity** Medium · **Type** Catalog navigation
 
-Reproduced on 2026-12-13 in Chromium on Windows, Romanian desktop storefront.
+Reproduced on 2026-12-13 in Chromium on Windows with the desktop interface set to Romanian.
 
 ## Steps to reproduce
 
