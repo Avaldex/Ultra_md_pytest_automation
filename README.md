@@ -12,7 +12,7 @@ This independent QA engineering portfolio tests [Ultra.md](https://ultra.md/), a
 
 **59 collected cases** · **5 smoke cases** · **3 documented defects** · **9 strict expected failures**
 
-[Coverage matrix](#test-coverage-matrix) · [Defect reports](#defect-reports) · [Project management](#qa-engineering-project-management) · [Architecture](#architecture) · [Run locally](#run-locally) · [Reporting and CI](#reporting-and-ci) · [Release notes draft](docs/portfolio-v1.0.0-draft.md)
+[Portfolio Overview](https://github.com/users/Avaldex/projects/1/views/6) · [Release v1.0.0](https://github.com/Avaldex/Ultra_md_pytest_automation/releases/tag/v1.0.0) · [Coverage matrix](#test-coverage-matrix) · [Defect reports](#defect-reports) · [Project management](#qa-engineering-project-management) · [Architecture](#architecture) · [Run locally](#run-locally) · [Reporting and CI](#reporting-and-ci)
 
 **Quick review.** Follow [TV-001](docs/defects/TV-001/README.md) from the menu screenshot to the [parameterized regression test](tests/test_tv_diagonal_tags.py). In the observed 55–64 inch category, 52 of 60 TVs on the first page fell outside the selected range.
 
@@ -52,7 +52,7 @@ The [regression check](tests/test_tv_diagonal_tags.py) reads the diagonal from e
 
 I reconstructed the six-sprint roadmap from Git history, test results, exploratory notes and the original 20 Sprint 2 backlog IDs. The sprint assignments describe the development sequence. Card creation dates reflect the later import.
 
-The [GitHub Project](https://github.com/users/Avaldex/projects/1) is currently private. The views below require access. The [coverage matrix](#test-coverage-matrix) and [defect reports](#defect-reports) are public.
+The [GitHub Project](https://github.com/users/Avaldex/projects/1) is public. You can browse all six views without signing in to GitHub.
 
 | View | What to review |
 | --- | --- |
